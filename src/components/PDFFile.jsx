@@ -11,9 +11,10 @@ import "../index.css";
 import { TableHeader } from "./PDFComponents/TableHeader";
 import { TableRow } from "./PDFComponents/TableRow";
 import { HeaderSection } from "./PDFComponents/HeaderSection";
-import isEmpty from "./checkEmpty";
+import { BankDetails } from "./PDFComponents/BankDetails";
+import isEmpty from "../helpers/checkEmpty";
 import pdfBackground from "../assets/PDFBackground.jpg";
-import rupeesInWords from "./rupeesInWords";
+import rupeesInWords from "../helpers/rupeesInWords";
 
 Font.register({
   family: "Inter",
@@ -183,8 +184,9 @@ const styles = StyleSheet.create({
 });
 
 const PDFFile = ({ pdfData, getFullLetterHead }) => {
-  const { name, date, address } = pdfData.clientInfo;
+  const { name, date, subject } = pdfData.clientInfo;
   const { subtotal, gst, grandTotal, gstPercentage } = pdfData;
+  const termsAndConditions = pdfData.termsAndConditions;
   const items = pdfData.items;
   // Checks if any weight and qty are present
   let weightsPresent = items.some((item) => !isEmpty(item.weight));
@@ -210,7 +212,7 @@ const PDFFile = ({ pdfData, getFullLetterHead }) => {
           />
         )}
         {/* <View style={styles.mt55}></View> */}
-        <HeaderSection name={name} address={address} date={formatDate(date)} />
+        <HeaderSection name={name} subject={subject} date={formatDate(date)} />
         <View style={styles.table}>
           <TableHeader
             weightsPresent={weightsPresent}
@@ -250,19 +252,14 @@ const PDFFile = ({ pdfData, getFullLetterHead }) => {
 
         <View style={styles.footer}>
           <View style={styles.tcContainer}>
+            <BankDetails />
             <Text style={styles.tcHead}>Terms & Conditions</Text>
             <View style={styles.tc}>
-              <Text>
-                • Above Information is not an invoice and only an estimate of
-                goods/services
-              </Text>
-              <Text>
-                • Payment will be due prior to provision or delivery of
-                goods/services
-              </Text>
-              <Text>
-                • Rates applicable on road transportation are charged extra
-              </Text>
+              {
+                termsAndConditions
+                  .filter((term) => term.trim())
+                  .map((term, index) => <Text key={index}>• {term}</Text>)
+              }
             </View>
           </View>
           <View style={styles.signature}>

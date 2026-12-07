@@ -35,8 +35,8 @@ const styles = StyleSheet.create({
   px40: {
     paddingHorizontal: "40px",
   },
-  pl100: {
-    paddingHorizontal: "100px",
+  pl50: {
+    paddingHorizontal: "50px",
   },
   flex: {
     display: "flex",
@@ -58,8 +58,21 @@ const styles = StyleSheet.create({
   top55: {
     top: "55mm",
   },
+  bold: {
+    fontWeight: "600",
+  },
 });
-const HeaderSection = ({ name, address, date }) => {
+
+const preserveIndentation = (text) =>
+  text
+    .replace(/\t/g, "    ")
+    .split("\n")
+    .map((line) =>
+      line.replace(/^ +/, (spaces) => "\u00A0".repeat(spaces.length))
+    )
+    .join("\n");
+
+const HeaderSection = ({ name, subject, date }) => {
   return (
     <>
       <View style={[styles.flex, styles.absolute, styles.top48]}>
@@ -73,12 +86,17 @@ const HeaderSection = ({ name, address, date }) => {
         </View>
       </View>
 
-      <View style={[styles.flex, styles.pl100]}>
-        <Text>{name}</Text>
+      <View style={[styles.flex, styles.pl50, styles.mb10]}>
+        <Text>{preserveIndentation(name)}</Text>
       </View>
-      <View style={[styles.flex, styles.pl100, styles.mb10]}>
-        <Text>{address}</Text>
-      </View>
+      {subject?.trim() ? (
+        <View style={[styles.flex, styles.pl50, styles.mb10]}>
+          <Text>
+            <Text style={styles.bold}>Subject: </Text>
+            {subject}
+          </Text>
+        </View>
+      ) : null}
     </>
   );
 };

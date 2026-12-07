@@ -1,5 +1,5 @@
 import { Text, View, StyleSheet } from "@react-pdf/renderer";
-import isEmpty from "../checkEmpty";
+import isEmpty from "../../helpers/checkEmpty";
 const styles = StyleSheet.create({
   tableRow: {
     flexDirection: "row",
