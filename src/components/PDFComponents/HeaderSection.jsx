@@ -87,7 +87,15 @@ const HeaderSection = ({ name, subject, date }) => {
       </View>
 
       <View style={[styles.flex, styles.pl50, styles.mb10]}>
-        <Text>{preserveIndentation(name)}</Text>
+        <Text>
+          {preserveIndentation(
+            "To,\n" +
+              name
+                .split("\n")
+                .map((line) => "\t" + line)
+                .join("\n")
+          )}
+        </Text>
       </View>
       {subject?.trim() ? (
         <View style={[styles.flex, styles.pl50, styles.mb10]}>
