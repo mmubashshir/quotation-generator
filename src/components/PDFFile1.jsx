@@ -11,9 +11,9 @@ import "../index.css";
 import { TableHeader } from "./PDFComponents/TableHeader";
 import { TableRow } from "./PDFComponents/TableRow";
 import { HeaderSection } from "./PDFComponents/HeaderSection";
-import isEmpty from "./checkEmpty";
+import isEmpty from "../helpers/checkEmpty";
 import pdfBackground from "../assets/PDFBackground.jpg";
-import rupeesInWords from "./rupeesInWords";
+import rupeesInWords from "../helpers/rupeesInWords";
 
 Font.register({
   family: "Inter",

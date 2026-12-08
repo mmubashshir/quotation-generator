@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import isEmpty from "./components/checkEmpty";
+import isEmpty from "./helpers/checkEmpty";
+import DEFAULT_TERMS_AND_CONDITIONS from "./helpers/defaultTerms&Conditions";
 
 /** Item interface */
 interface Item {
@@ -102,8 +103,10 @@ const initialState: State = {
   clientInfo: {
     name: "",
     address: "",
+    subject: "",
     date: new Date().toISOString().slice(0, 10),
   },
+  termsAndConditions: DEFAULT_TERMS_AND_CONDITIONS
 };
 
 // Creating store using zustand for state management
@@ -157,7 +160,6 @@ const useStore = create(
             selectedOption: event.target.name,
             percent: event.target.value,
           };
-          console.log(updatedGST);
           const { subtotal, gst, grandTotal } = calculateTotal(
             state.items,
             updatedGST
@@ -175,6 +177,10 @@ const useStore = create(
       reset: () => {
         set(initialState);
       },
+      handleTermsChange: (value: Array<string>) =>
+        set(() =>({
+          termsAndConditions: value
+        }))
     }),
     {
       name: "quote-storage", // name of the item in the storage (must be unique)

@@ -9,6 +9,7 @@ import { toast } from "react-hot-toast";
 import downloadIcon from "../assets/download-icon.png";
 import resetIcon from "../assets/reset-icon.png";
 import TransitionsModal from "./Modal";
+import TermsAndConditions from "./TermsAndConditions";
 const Form = () => {
   const store = useStore((state) => state);
   const [loadingFile, setLoadingFile] = useState(false);
@@ -23,7 +24,7 @@ const Form = () => {
     try {
       const a = document.createElement("a");
       a.href = url;
-      a.download = store.clientInfo.name.slice(0, 7) + store.clientInfo.date + ".pdf"; // Change the file name here if needed
+      a.download = store.clientInfo.name.split("\n")[0].trim().slice(0, 7) + store.clientInfo.date + ".pdf"; // Change the file name here if needed
       a.click();
       toast.success("PDF Downloaded");
     } catch {
@@ -42,6 +43,7 @@ const Form = () => {
             <form onSubmit={(event) => handleDownload(url, event)}>
               <ClientInfo handleToggle={handleToggle} />
               <Items />
+              <TermsAndConditions />
               <div
                 className="flex justify-center md:justify-between items-center gap-2 mt-4"
                 id="submit"
